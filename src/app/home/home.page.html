@@ -1,20 +1,36 @@
-<ion-header [translucent]="true">
+<ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Publicaciones</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content color="light">
+  <div class="contenedor-lista">
+    
+    <div *ngFor="let aviso of avisos; let i = index" class="tarjeta-aviso">
+      
+      <div class="seccion-imagen">
+        <img [src]="aviso.imagen || 'assets/img/placeholder.png'" />
+      </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+      <div class="seccion-info">
+        <h2 class="titulo-aviso">{{ aviso.titulo }}</h2>
+        <p class="fecha-aviso">{{ aviso.fecha | date:'yyyy-MM-dd' }}</p>
+      </div>
+
+      <div class="seccion-accion">
+        <ion-button fill="clear" color="primary" (click)="confirmarEliminacion(i)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+    </div>
+
   </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="navegar()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

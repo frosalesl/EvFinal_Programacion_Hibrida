@@ -1,12 +1,17 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'formatoFecha'
+  name: 'formatoFecha',
+  standalone: true
 })
 export class FormatoFechaPipe implements PipeTransform {
-
-  transform(value: unknown, ...args: unknown[]): unknown {
-    return null;
+  transform(value: string | Date): string {
+    if (!value) return '';
+    const fecha = new Date(value);
+    return fecha.toLocaleDateString('es-CL', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
   }
-
 }

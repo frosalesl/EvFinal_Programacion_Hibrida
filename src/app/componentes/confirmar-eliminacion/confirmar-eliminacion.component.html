@@ -1,3 +1,11 @@
-<p>
-  confirmar-eliminacion works!
-</p>
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Confirmar Eliminación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p>¿Estás seguro de que quieres eliminar esta publicación?</p>
+  <ion-button color="danger" (click)="onConfirmar()">Sí, eliminar</ion-button>
+  <ion-button color="medium" (click)="onCancelar()">Cancelar</ion-button>
+</ion-content>

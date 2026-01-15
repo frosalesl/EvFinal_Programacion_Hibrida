@@ -1,3 +1,17 @@
-<p>
-  publicacion-item works!
-</p>
+<ion-item>
+  <ion-thumbnail slot="start">
+    <ion-img [src]="publicacion.imagen"></ion-img>
+  </ion-thumbnail>
+
+  <ion-label>
+    <h2>{{ publicacion.titulo }}</h2>
+    <p>{{ publicacion.fecha | date:'yyyy-MM-dd' }}</p>
+  </ion-label>
+
+  <ion-button
+    fill="clear"
+    color="primary"
+    (click)="eliminarPublicacion()">
+    <ion-icon name="trash-outline"></ion-icon>
+  </ion-button>
+</ion-item>
