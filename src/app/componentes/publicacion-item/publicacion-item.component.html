@@ -1,17 +1,16 @@
-<ion-item>
-  <ion-thumbnail slot="start">
-    <ion-img [src]="publicacion.imagen"></ion-img>
-  </ion-thumbnail>
+<div class="fila-publicacion">
+  <div class="contenedor-foto">
+    <img [src]="publicacion.imagen || 'assets/img/placeholder.png'" alt="Aviso" />
+  </div>
 
-  <ion-label>
-    <h2>{{ publicacion.titulo }}</h2>
-    <p>{{ publicacion.fecha | date:'yyyy-MM-dd' }}</p>
-  </ion-label>
+  <div class="contenedor-texto">
+    <span class="titulo-negrita">{{ publicacion.titulo }}</span>
+    <span class="fecha-derecha">{{ publicacion.fecha | date:'yyyy-MM-dd' }}</span>
+  </div>
 
-  <ion-button
-    fill="clear"
-    color="primary"
-    (click)="eliminarPublicacion()">
-    <ion-icon name="trash-outline"></ion-icon>
-  </ion-button>
-</ion-item>
+  <div class="contenedor-accion">
+    <ion-button fill="clear" color="primary" (click)="eliminarPublicacion()">
+      <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+</div>

@@ -5,28 +5,18 @@
 </ion-header>
 
 <ion-content color="light">
-  <div class="contenedor-lista">
-    
-    <div *ngFor="let aviso of avisos; let i = index" class="tarjeta-aviso">
-      
-      <div class="seccion-imagen">
-        <img [src]="aviso.imagen || 'assets/img/placeholder.png'" />
-      </div>
-
-      <div class="seccion-info">
-        <h2 class="titulo-aviso">{{ aviso.titulo }}</h2>
-        <p class="fecha-aviso">{{ aviso.fecha | date:'yyyy-MM-dd' }}</p>
-      </div>
-
-      <div class="seccion-accion">
-        <ion-button fill="clear" color="primary" (click)="confirmarEliminacion(i)">
-          <ion-icon name="trash-outline"></ion-icon>
-        </ion-button>
-      </div>
-
-    </div>
-
+  <div class="ion-padding ion-text-center" *ngIf="listaPublicaciones.length === 0">
+    <p>No hay avisos disponibles.</p>
   </div>
+
+  <ion-list *ngIf="listaPublicaciones.length > 0">
+    <app-publicacion-item 
+      *ngFor="let pub of listaPublicaciones; let i = index"
+      [publicacion]="pub"
+      [indice]="i"
+      (eliminar)="confirmarEliminacion($event)">
+    </app-publicacion-item>
+  </ion-list>
 
   <ion-fab vertical="bottom" horizontal="end" slot="fixed">
     <ion-fab-button (click)="navegar()">

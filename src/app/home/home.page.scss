@@ -1,60 +1,27 @@
+// Centrar el título del header según la pauta
 ion-title {
   text-align: center;
-  font-weight: bold;
+  font-weight: 800;
 }
 
+// Contenedor de la lista para dar aire a los bordes
 .contenedor-lista {
-  padding: 10px;
+  padding: 16px;
 }
 
-.tarjeta-aviso {
-  display: flex;
-  align-items: center;
-  background: #ffffff;
-  border-radius: 12px;
-  margin-bottom: 15px;
-  padding: 10px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-
-  .seccion-imagen {
-    width: 120px;   // Ajusta este ancho para que la imagen sea más grande
-    height: 90px;   // Ajusta el alto deseado
-    flex-shrink: 0; // Evita que la imagen se achique si el texto es largo
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover; // Hace que la imagen llene el espacio sin deformarse
-      border-radius: 8px;
-    }
-  }
-
-  .seccion-info {
-    flex-grow: 1;    // Toma todo el espacio disponible al centro
-    padding-left: 15px;
-
-    .titulo-aviso {
-      margin: 0;
-      font-size: 1.1rem;
-      font-weight: bold;
-      color: #333;
-    }
-
-    .fecha-aviso {
-      margin: 5px 0 0 0;
-      font-size: 0.85rem;
-      color: #888;
-    }
-  }
-
-  .seccion-accion {
-    ion-icon {
-      font-size: 1.5rem;
-    }
-  }
-}
-
+// Botón flotante azul (Criterio de diseño)
 ion-fab-button {
-  --background: #3b82f6;
-  --color: #ffffff;
+  --background: #3b82f6; // El azul de tu imagen
+  --color: white;
+  --box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+// Estilo para el mensaje de "No hay publicaciones" (*ngIf)
+.ion-text-center {
+  margin-top: 50px;
+  color: #8e8e93;
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 10px;
+  }
 }

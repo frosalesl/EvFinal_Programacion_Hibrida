@@ -1,44 +1,52 @@
-<ion-header>
+<ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
     </ion-buttons>
     <ion-title>Publicación</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
+  <form [formGroup]="formulario">
+    
+    <div class="grupo-input">
+      <ion-label class="label-custom">Título</ion-label>
+      <ion-item lines="none" class="item-input">
+        <ion-input formControlName="titulo" placeholder="Ingrese aquí el título"></ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="formulario.get('titulo')?.touched && formulario.get('titulo')?.hasError('minlength')">
+        <p class="error-texto">*El título debe tener al menos 5 caracteres.</p>
+      </ion-text>
+    </div>
 
-  <form [formGroup]="formulario" (ngSubmit)="guardar()">
+    <div class="seccion-foto">
+      <div class="foto-controles">
+        <ion-button (click)="tomarFoto()" color="dark" class="boton-foto">
+          <ion-icon name="camera" slot="start"></ion-icon>
+          FOTOGRAFÍA
+        </ion-button>
+        
+        <div class="marco-previsualizacion" *ngIf="imagen">
+          <img [src]="imagen" />
+          <p class="label-foto">previsualización</p>
+        </div>
+      </div>
+    </div>
 
-    <ion-item>
-      <ion-label position="stacked">Título</ion-label>
-      <ion-input formControlName="titulo"></ion-input>
-    </ion-item>
+    <div class="grupo-input">
+      <ion-label class="label-custom">Descripción</ion-label>
+      <ion-item lines="none" class="item-textarea">
+        <ion-textarea formControlName="descripcion" rows="4" placeholder="Escriba aquí la descripción"></ion-textarea>
+      </ion-item>
+      <ion-text color="danger" *ngIf="formulario.get('descripcion')?.touched && formulario.get('descripcion')?.hasError('minlength')">
+        <p class="error-texto">*La descripción debe tener al menos 20 caracteres.</p>
+      </ion-text>
+    </div>
 
-    <ion-text color="danger" *ngIf="formulario.get('titulo')?.invalid && formulario.get('titulo')?.touched">
-      Título obligatorio
-    </ion-text>
-
-    <ion-button expand="block" (click)="tomarFoto()">
-      <ion-icon name="camera" slot="start"></ion-icon>
-      Fotografía
-    </ion-button>
-
-    <ion-img *ngIf="imagen" [src]="imagen"></ion-img>
-
-    <ion-item>
-      <ion-label position="stacked">Descripción</ion-label>
-      <ion-textarea formControlName="descripcion"></ion-textarea>
-    </ion-item>
-
-    <ion-button
-      expand="block"
-      type="submit"
-      [disabled]="formulario.invalid">
-      Guardar
+    <ion-button (click)="guardar()" class="boton-guardar">
+      GUARDAR
     </ion-button>
 
   </form>
-
 </ion-content>

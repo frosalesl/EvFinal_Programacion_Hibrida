@@ -1,8 +1,59 @@
-ion-img {
-  margin: 15px 0;
-  border-radius: 8px;
+ion-title {
+  font-weight: bold;
 }
 
-ion-button {
+.label-custom {
+  font-weight: bold;
+  display: block;
   margin-top: 15px;
+}
+
+.sublabel {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 2px 0 8px 0;
+}
+
+.item-input, .item-textarea {
+  --background: #fdfdfd;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 5px;
+}
+
+.error-texto {
+  font-size: 0.8rem;
+  margin: 2px 0 0 5px;
+}
+
+.seccion-foto {
+  margin: 20px 0;
+  
+  .foto-controles {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .marco-previsualizacion {
+    width: 120px;
+    text-align: center;
+    img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .label-foto {
+      font-size: 0.7rem;
+      color: #999;
+    }
+  }
+}
+
+.boton-guardar {
+  margin-top: 30px;
+  --border-radius: 8px;
+  font-weight: bold;
+  --padding-start: 20px;
+  --padding-end: 20px;
 }

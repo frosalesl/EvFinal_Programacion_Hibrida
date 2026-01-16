@@ -1,33 +1,34 @@
-import { Component } from '@angular/core';
+import { Component } from '@angular/core'; 
 import { CommonModule } from '@angular/common';
 import { IonicModule, AlertController } from '@ionic/angular';
 import { Router } from '@angular/router'; 
 import { addIcons } from 'ionicons'; 
-import { add, trashOutline } from 'ionicons/icons'; // Importamos ambos iconos
+import { add, trashOutline } from 'ionicons/icons';
+import { PublicacionesService } from '../servicios/publicaciones'; 
+import { PublicacionItemComponent } from '../componentes/publicacion-item/publicacion-item.component'; 
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
   standalone: true,
-  imports: [IonicModule, CommonModule]
+  imports: [IonicModule, CommonModule, PublicacionItemComponent] 
 })
 export class HomePage {
 
-  avisos = [
-    { titulo: 'Primer aviso', fecha: new Date(), imagen: '' },
-    { titulo: 'Segundo aviso', fecha: new Date(), imagen: '' }
-  ];
-
   constructor(
     private alertCtrl: AlertController,
-    private router: Router 
+    private router: Router,
+    private publicacionesService: PublicacionesService // Lo dejamos privado por buena práctica
   ) {
-    // Registramos ambos iconos aquí
     addIcons({ add, trashOutline });
   }
 
-  // Esta función debe llamarse igual que en el (click) de tu HTML
+  // Usamos un Getter para que el HTML siempre tenga la lista actualizada del servicio
+  get listaPublicaciones() {
+    return this.publicacionesService.listaPublicaciones;
+  }
+
   navegar() {
     this.router.navigate(['/ingreso-avisos']);
   }
@@ -35,13 +36,15 @@ export class HomePage {
   async confirmarEliminacion(index: number) {
     const alert = await this.alertCtrl.create({
       header: 'Confirmar',
-      message: '¿Eliminar esta publicación?',
+      subHeader: '¿Deseas eliminar esta publicación?',
+      message: 'Esta acción no se puede deshacer.',
       buttons: [
-        { text: 'Cancelar', role: 'cancel' },
+        { text: 'No', role: 'cancel' },
         {
-          text: 'Eliminar',
+          text: 'Sí, eliminar',
+          role: 'destructive',
           handler: () => {
-            this.avisos.splice(index, 1);
+            this.publicacionesService.borrarPublicacion(index);
           }
         }
       ]
