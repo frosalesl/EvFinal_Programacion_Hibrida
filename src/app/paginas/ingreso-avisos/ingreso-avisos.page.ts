@@ -10,11 +10,8 @@ import { camera, arrowBackOutline } from 'ionicons/icons';
 @Component({
   selector: 'app-ingreso-avisos',
   standalone: true,
-  imports: [
-    CommonModule,
-    IonicModule,
-    ReactiveFormsModule
-  ],
+  imports: 
+    [ CommonModule, IonicModule, ReactiveFormsModule ], //Se implementa ReactiveFormsModule para gestionar la entrada de datos del formulario
   templateUrl: './ingreso-avisos.page.html',
   styleUrls: ['./ingreso-avisos.page.scss']
 })
@@ -27,7 +24,7 @@ export class IngresoAvisosPage {
     private navCtrl: NavController,
     private publicacionesService: PublicacionesService
   ) {
-    // Registrar iconos para que sean visibles
+    // Se registran los íconos para que sean visibles.
     addIcons({ camera, 'arrow-back': arrowBackOutline });
 
     this.formulario = this.fb.group({

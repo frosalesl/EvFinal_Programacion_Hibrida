@@ -19,12 +19,12 @@ export class HomePage {
   constructor(
     private alertCtrl: AlertController,
     private router: Router,
-    private publicacionesService: PublicacionesService // Lo dejamos privado por buena práctica
+    private publicacionesService: PublicacionesService // Se deja como privado por buena práctica
   ) {
     addIcons({ add, trashOutline });
   }
 
-  // Usamos un Getter para que el HTML siempre tenga la lista actualizada del servicio
+  // Se usa un Getter para que el HTML siempre tenga la lista actualizada del servicio
   get listaPublicaciones() {
     return this.publicacionesService.listaPublicaciones;
   }

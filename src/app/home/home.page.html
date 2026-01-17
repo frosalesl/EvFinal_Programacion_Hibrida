@@ -10,10 +10,12 @@
   </div>
 
   <ion-list *ngIf="listaPublicaciones.length > 0">
+    <!-- ngIf se utiliza para mostrar la lista solo si hay publicaciones. ngFor itera sobre cada publicación en la lista. -->
+    <!-- Se usan decoradores @input en [publicacion]="pub" [indice]="i", y @output en (eliminar)="confirmarEliminacion($event)" . -->
     <app-publicacion-item 
-      *ngFor="let pub of listaPublicaciones; let i = index"
+      *ngFor="let pub of listaPublicaciones; let i = index" 
       [publicacion]="pub"
-      [indice]="i"
+      [indice]="i" 
       (eliminar)="confirmarEliminacion($event)">
     </app-publicacion-item>
   </ion-list>
